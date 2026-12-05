@@ -76,6 +76,13 @@ def _validated_labels(row):
             cv._from_bits(np.asarray(vector))
     if item.sender != _sender_target(row.frame.view.own, action_for(row.frame, row.index)):
         raise ValueError("speaker target must follow the action recorded for this actor")
+    landlord = cv._from_bits(np.asarray(item.primary))
+    teammate = cv._from_bits(np.asarray(item.secondary))
+    friend_seat = cv.SEATS[2] if row.frame.view.seat == cv.SEATS[1] else cv.SEATS[1]
+    if (len(landlord) != row.frame.view.remaining[0] or
+            len(teammate) != row.frame.view.remaining[cv.SEATS.index(friend_seat)] or
+            Counter(landlord) + Counter(teammate) != Counter(row.frame.view.unseen)):
+        raise ValueError("privileged training labels disagree with the pre-action public ledger")
     expected_receiver = item.secondary  # hidden order: landlord, then teammate
     if item.receiver != expected_receiver:
         raise ValueError("receiver target is not the teammate's pre-action hand")

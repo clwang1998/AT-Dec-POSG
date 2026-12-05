@@ -15,8 +15,8 @@ import time
 
 sys.dont_write_bytecode = True
 
-TRAIN_DEV = (261206101, 261206102)
-DEPLOY_DEV = (261206123,)
+TRAIN_DEV = (261206131, 261206132)
+DEPLOY_DEV = (261206153,)
 ARMS = ("h", "belief", "dmc_a", "dmc_ab")
 INIT = 261206099
 STEP_LIMIT = 180  # engine maximum: up to 54 non-pass moves + at most two passes each
@@ -346,6 +346,11 @@ def _run_arm(arm, folder):
             agent, replace(sample, z=z, x=x), "differs from exact deployed actor input")
         rejects["tampered_selected_digest"] = _test_negative(
             agent, replace(sample, selected_input_sha256="0"*64), "selected input digest changed")
+        empty_hand = (0.0,) * 54
+        need(any(sample.labels.secondary), "bad hidden-hand fixture was already empty")
+        corrupted = replace(sample.labels, secondary=empty_hand, receiver=empty_hand)
+        rejects["privileged_hand_conflicts_with_public_ledger"] = _test_negative(
+            agent, replace(sample, labels=corrupted), "disagree with the pre-action public ledger")
     before = _model_hash(model)
     batch = _select_batch(rows)
     native.torch.manual_seed(INIT)
