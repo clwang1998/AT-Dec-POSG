@@ -1,0 +1,56 @@
+{
+  "format": "cloud-source-index-v1",
+  "repository": "clwang1998/AT-Dec-POSG",
+  "workflow_branch": "codex/dmc-cpu-workflow-20261213",
+  "source_commit": "436cfbd9d1b718188b78754342853e87a9f8b34a",
+  "source_parent": "a579a8957accedec89dd97a419d07e889becb232",
+  "policy": {
+    "mode": "verify_only",
+    "jobs": [],
+    "auto_start": false,
+    "retry": false,
+    "allow_training": false,
+    "allow_data_access": false,
+    "allow_extra_cost": false,
+    "stop_on_drift": true,
+    "notes": [
+      "Pin the index commit out of band. Check its parent, this snapshot and the exact six source checksums before use.",
+      "References are independent historical source snapshots; do not merge, import or execute. A branch is not a job or proof of completion.",
+      "A separate private authorization and unused job ID are required for any future run. Never load held-out inputs, or publish credentials, logs or model parameters."
+    ]
+  },
+  "files_sha256": {
+    "doudizhu/cloud_cpu/02b.py": "a3d51f5d2f042d72bbb9a256f2855def8491fc8c2898dfd7f5f1c553783ecd02",
+    "doudizhu/cloud_cpu/02c.py": "cf0c71ecc902fed7b4c81126ba6fb45c66aaf233516744707bcb4e1952e977bc",
+    "doudizhu/cloud_cpu/02d.py": "acc0a23b4ac8e48f61b5b7f4179816523e1c17330326390849d9e2ebe25a234c",
+    "doudizhu/cloud_cpu/search.sha256": "c5e5ce6ae5af803c74cb9565648fa8cb9e4b61637d12686056345db45d1b0ead",
+    "doudizhu/cloud_cpu/transfer.sha256": "c55c457314980c6acd8ae1d5cc01a1ee00f3f044d23fd77ffb1550df2aea7f5e",
+    "doudizhu/cloud_cpu/PLAN.md": "76926f2192e1bb244852d5115f3c16d8a466f10df1628ab20711a1144907ec15"
+  },
+  "source_refs": {
+    "codex/auction-reader-cpu-v17": "68e753ddcc51fda15ff471a4c8d9b508e82d77cd",
+    "codex/e1-finite-verify-20261205": "3ed6df90e45dc4dcffd3bf9e1fc98f19ffb30236",
+    "codex/e1-private-view-20261205": "76465442464b28929652ed01ed47344d3dfc85e2",
+    "codex/e3-landlord-fm-20261205": "d7a7296b74edea452862ac01641bb0458899d955",
+    "codex/e3-mask-fixture-20261205": "4493c980a5ed7a648ded085e2917bcaab4c84750",
+    "codex/e3-one-slot-dev-20261205": "c011d63d2b460f0ad9a680c49e5fbf0bc3424ebb",
+    "codex/g1-common32-e2e-20261205": "040f8cf07a84b10027e4a0af996f142f18f73fe1",
+    "codex/g1-common32-guard-20261205": "30838e5f9636fdd49346bd412fbd072dc61b0110",
+    "codex/g1-common32-v1-20261205": "10c3781480b7859383165dada02cae23cef41f64",
+    "codex/g1-cpu-audit-20261205": "3839963c6c1739308ff0ddcab8bb27215018f908",
+    "codex/g2-bounded-online-20261205": "99ff0d32021b2138aaaf3e30ad49b1b2986dfaea",
+    "codex/g2-calibration-dev-20261205": "ca22af927794bde52492fd55ec25922e26556580",
+    "codex/g2-common32-smoke-20261205": "498b397f17dbc7d1c8a72f4ff05e8f449efb0ce7",
+    "codex/g2-landlord-screen-20261205": "9e6e319afce4289a2e09432bcbcfb05e46528a29",
+    "codex/g2-medium-screen-20261205": "69ac3a472a2f0f822f8fee89c14ade1456e0f007",
+    "codex/g2-one-optimizer-dev-20261205": "0b4351d30e07070ea78c0dad8549a13e8734a509",
+    "codex/g2-public-learner-dev-20261205": "315c335c9fb95ad15a3c51f1f464aca685388ae5",
+    "codex/g2-public-prior-dev-20261205": "a11aba27f1f55cfd31b97b43a9f7a47d352a3fb5",
+    "codex/g2-shedding-dev-20261205": "126854c52965ed53e54076777c7dedc5936af378",
+    "codex/g2-shedding-four-20261205": "52faaa44a4156e6cab3df81a7fb8a23f4deaa6df",
+    "codex/g3-crossed-inference-20261205": "878b88c5f0d96d98282db20a302e5ca7387b88de",
+    "codex/g3-online-report-20261205": "8056164a7ffe584ced5a0d1e8cec980d6ab536f5",
+    "codex/g3-precision-dev-20261205": "7a1eca5703283e282c1120cd07dd9919705c7d30",
+    "codex/g3-variance-dev-20261205": "705ba28775e20772c5a50cb3176ed3b0e64fac91"
+  }
+}
